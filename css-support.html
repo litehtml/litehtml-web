@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS support — litehtml</title>
+  <meta name="description" content="Which CSS properties, selectors, at-rules and media queries litehtml supports, partially supports, or does not support — with links to the complete property-by-property reference.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="litehtml home">
+      <img src="images/logo.png" alt="" width="32" height="32">
+      <span>lite<strong>html</strong></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Get started</a>
+      <a href="css-support.html" aria-current="page">CSS support</a>
+      <a href="containers.html">Containers</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://github.com/litehtml/litehtml">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Page head -->
+  <section class="hero hero-sub">
+    <div class="container">
+      <span class="eyebrow">Standards</span>
+      <h1>CSS &amp; HTML support</h1>
+      <p class="lead">
+        litehtml is not yet fully compatible with the HTML/CSS standards — there is
+        still work to do to match modern browsers. Most HTML tags and CSS properties
+        <em>are</em> supported, and every claim below is backed by the engine's own
+        test suite.
+      </p>
+    </div>
+  </section>
+
+  <!-- Status at a glance -->
+  <section class="section" id="status">
+    <div class="container">
+      <div class="section-head">
+        <h2>Status at a glance</h2>
+        <p>
+          The short list. The complete property-by-property, value-by-value reference
+          lives in the repository: <a href="https://github.com/litehtml/litehtml/blob/master/doc/css_support.md">doc/css_support.md</a>.
+        </p>
+      </div>
+
+      <div class="status-group">
+        <h3><span class="badge badge-ok">✓ Supported</span> Works, tested, changes the rendered output</h3>
+        <p>Layout and styling features you can rely on today:</p>
+        <ul class="chips">
+          <li>float / clear</li>
+          <li>static, relative, absolute &amp; fixed positioning</li>
+          <li>box model &amp; intrinsic sizes (min-content, max-content, fit-content)</li>
+          <li>flexbox</li>
+          <li>tables &amp; collapsing borders</li>
+          <li>logical properties (margin-inline, inset-block, …)</li>
+          <li>backgrounds, gradients, background-size / origin / clip</li>
+          <li>borders, border-radius &amp; outlines</li>
+          <li>box-shadow &amp; text-shadow</li>
+          <li>text &amp; font properties</li>
+          <li>lists, counters &amp; generated content</li>
+          <li>vertical-align, z-index, opacity</li>
+          <li>object-fit</li>
+          <li>calc() / min() / max() / clamp()</li>
+          <li>inherit / initial / unset</li>
+          <li>var() custom properties</li>
+          <li>overflow-wrap &amp; word-break</li>
+          <li>scrollbar-color</li>
+          <li>appearance</li>
+        </ul>
+      </div>
+
+      <div class="status-group">
+        <h3><span class="badge badge-part">⚠ Partial</span> Works with limits, or for some values</h3>
+        <p>Supported in common cases — check the linked details before you rely on the edge cases:</p>
+        <ul class="chips">
+          <li>CSS Grid — tracks, named areas, gaps, alignment; subgrid partially</li>
+          <li>2D transforms (translate / rotate / scale / skew / matrix)</li>
+          <li>multi-column</li>
+          <li>position: sticky (no scroll-time clamping)</li>
+          <li>direction &amp; RTL</li>
+          <li>masks</li>
+          <li>overflow &amp; overlay scrollbars</li>
+          <li>text-overflow: ellipsis</li>
+          <li>aspect-ratio</li>
+          <li>mix-blend-mode</li>
+          <li>pointer-events (hit-testing only)</li>
+          <li>cursor</li>
+        </ul>
+        <p style="margin-top: 0.9rem;">
+          Grid covers explicit and implicit tracks, numeric and named line placement,
+          named areas, <code>grid-area</code>, sparse and dense auto-placement, gaps and
+          common alignment; intrinsic sizing of spanning items is an approximation and
+          can differ from browsers in complex cases.
+        </p>
+      </div>
+
+      <div class="status-group">
+        <h3><span class="badge badge-no">✕ Not supported</span> Parsed but ignored, or not recognized</h3>
+        <ul class="chips">
+          <li>transitions &amp; animations</li>
+          <li>filter</li>
+          <li>letter-spacing &amp; word-spacing</li>
+          <li>container queries &amp; @container</li>
+          <li>3D transforms</li>
+          <li>vertical writing modes</li>
+          <li>prefers-* media features</li>
+          <li>::first-line / ::first-letter / ::marker</li>
+        </ul>
+        <p style="margin-top: 0.9rem;">
+          The default appearance of HTML elements is defined by the master CSS, which
+          ships with the source and which you are free to replace.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selectors -->
+  <section class="section" id="selectors">
+    <div class="container">
+      <div class="section-head">
+        <h2>Selectors</h2>
+        <p>Comma-separated lists parse forgivingly, and specificity works as specified — including <code>:where()</code> contributing nothing.</p>
+      </div>
+
+      <div class="status-group">
+        <h3>Basic selectors and combinators <span class="badge badge-ok">✓</span></h3>
+        <ul class="chips">
+          <li>type (div, p, …)</li>
+          <li>universal (*)</li>
+          <li>#id</li>
+          <li>.class</li>
+          <li>[attr]</li>
+          <li>[attr=value], ~=, |=, ^=, $=, *=</li>
+          <li>case modifiers i / s</li>
+          <li>descendant (A B)</li>
+          <li>child (A &gt; B)</li>
+          <li>adjacent sibling (A + B)</li>
+          <li>general sibling (A ~ B)</li>
+        </ul>
+      </div>
+
+      <div class="status-group">
+        <h3>Pseudo-classes that actually match <span class="badge badge-ok">✓</span></h3>
+        <ul class="chips">
+          <li>:root</li>
+          <li>:first-child</li>
+          <li>:last-child</li>
+          <li>:only-child</li>
+          <li>:first-of-type</li>
+          <li>:last-of-type</li>
+          <li>:only-of-type</li>
+          <li>:nth-child(An+B [of S])</li>
+          <li>:nth-last-child()</li>
+          <li>:nth-of-type()</li>
+          <li>:nth-last-of-type()</li>
+          <li>:is()</li>
+          <li>:where()</li>
+          <li>:not()</li>
+          <li>:has()</li>
+          <li>:lang()</li>
+          <li>:link</li>
+          <li>:hover</li>
+          <li>:active</li>
+          <li>:focus</li>
+          <li>:focus-visible</li>
+          <li>:focus-within</li>
+          <li>:checked</li>
+          <li>:disabled</li>
+          <li>:enabled</li>
+          <li>:placeholder-shown</li>
+        </ul>
+        <p style="margin-top: 0.9rem;">
+          Recognized but never matched (kept so that selector lists survive):
+          <code>:any-link</code>, <code>:visited</code>, <code>:local-link</code>,
+          <code>:target</code>, <code>:target-within</code>, <code>:scope</code>,
+          <code>:empty</code>, <code>:host</code>.
+        </p>
+      </div>
+
+      <div class="status-group">
+        <h3>Pseudo-elements <span class="badge badge-ok">✓</span></h3>
+        <ul class="chips">
+          <li>::before</li>
+          <li>::after</li>
+          <li>::placeholder</li>
+          <li>::selection</li>
+        </ul>
+        <p style="margin-top: 0.9rem;">
+          Parsed but never matched: <code>::first-line</code>,
+          <code>::first-letter</code>, <code>::marker</code>, <code>::backdrop</code>,
+          <code>::file-selector-button</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nesting, at-rules, media -->
+  <section class="section" id="at-rules">
+    <div class="container">
+      <div class="section-head">
+        <h2>Nesting, at-rules and media queries</h2>
+        <p>Modern stylesheet structure works: nest rules, layer them, and adapt to the viewport.</p>
+      </div>
+
+      <div class="split">
+        <div class="panel panel-ok">
+          <h3>Supported</h3>
+          <ul class="tick-list">
+            <li>CSS nesting with <code>&amp;</code>, implicit nesting and nested chains</li>
+            <li><code>@import</code> with media lists and cascade-layer assignment</li>
+            <li><code>@media</code> with types <code>all</code> / <code>print</code> / <code>screen</code></li>
+            <li>Media features: width, height, aspect-ratio, orientation, resolution, color, hover, pointer</li>
+            <li>Range syntax: <code>(400px &lt;= width &lt;= 800px)</code></li>
+            <li><code>@supports</code> evaluated with litehtml's own property parser</li>
+            <li><code>@layer</code> — statements, blocks, nested and anonymous layers</li>
+          </ul>
+        </div>
+        <div class="panel panel-no">
+          <h3>Not supported</h3>
+          <ul class="cross-list">
+            <li>Nested at-rules inside a style rule (e.g. <code>@media</code> inside a selector block)</li>
+            <li><code>@charset</code> — stylesheets are decoded as UTF-8 regardless</li>
+            <li><code>@container</code> and container queries</li>
+            <li><code>prefers-*</code> features such as <code>prefers-color-scheme</code></li>
+            <li><code>supports()</code> modifiers on <code>@import</code></li>
+            <li><code>calc()</code> inside media-feature values</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout-info">
+        <p>
+          The full reference — every property, value and selector, with the exact
+          supported forms and the tests that cover them — is maintained in the repository:
+          <a href="https://github.com/litehtml/litehtml/blob/master/doc/css_support.md">doc/css_support.md</a>.
+          Rendering probes come from the
+          <a href="https://github.com/litehtml/litehtml-tests">litehtml-tests</a> suite.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="" width="28" height="28">
+        <span>lite<strong>html</strong></span>
+      </a>
+      <p>Fast and lightweight HTML/CSS rendering engine. Parse, style, lay out — then draw with the libraries you already use.</p>
+    </div>
+    <nav class="foot-col" aria-label="Project">
+      <h3>Project</h3>
+      <ul>
+        <li><a href="https://github.com/litehtml/litehtml">Source code</a></li>
+        <li><a href="https://github.com/litehtml/litehtml/issues">Issues</a></li>
+        <li><a href="https://github.com/litehtml/litehtml/discussions">Discussions</a></li>
+        <li><a href="https://github.com/sponsors/litehtml">Sponsor on GitHub</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Documentation">
+      <h3>Documentation</h3>
+      <ul>
+        <li><a href="getting-started.html">Get started</a></li>
+        <li><a href="css-support.html">CSS support</a></li>
+        <li><a href="containers.html">Containers</a></li>
+        <li><a href="https://github.com/litehtml/litehtml/tree/master/doc">Docs in the repo</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Related projects">
+      <h3>Related</h3>
+      <ul>
+        <li><a href="https://github.com/litehtml/litebrowser">litebrowser (Windows)</a></li>
+        <li><a href="https://github.com/litehtml/litebrowser-linux">litebrowser (Linux)</a></li>
+        <li><a href="https://github.com/adamfowleruk/litebrowser-haiku">litebrowser (Haiku)</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>litehtml is distributed under the New BSD License. The bundled gumbo parser is distributed under the Apache License 2.0.</p>
+    <p>This website is hand-written HTML and CSS — no JavaScript.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get started — litehtml</title>
+  <meta name="description" content="Build litehtml with CMake, implement the document_container interface, and render your first HTML page. Requirements, build options and a five-step integration guide.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="litehtml home">
+      <img src="images/logo.png" alt="" width="32" height="32">
+      <span>lite<strong>html</strong></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="getting-started.html" aria-current="page">Get started</a>
+      <a href="css-support.html">CSS support</a>
+      <a href="containers.html">Containers</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://github.com/litehtml/litehtml">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Page head -->
+  <section class="hero hero-sub">
+    <div class="container">
+      <span class="eyebrow">Guide</span>
+      <h1>Get started with litehtml</h1>
+      <p class="lead">
+        Build the library, implement one small interface, and render your first HTML
+        page. Everything below refers to the current state of the
+        <a href="https://github.com/litehtml/litehtml">litehtml repository</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Requirements -->
+  <section class="section" id="requirements">
+    <div class="container">
+      <div class="section-head">
+        <h2>Requirements</h2>
+        <p>The core library is deliberately dependency-free.</p>
+      </div>
+      <ul class="tick-list">
+        <li>A C++17 compiler (and a C99 compiler for the bundled gumbo parser)</li>
+        <li><a href="https://cmake.org/">CMake</a> 3.20 or newer, to build with CMake</li>
+        <li>No external libraries for the default core build — the HTML parser is bundled</li>
+        <li>UTF-8 strings: litehtml works with UTF-8 only, so convert other encodings before passing them in</li>
+      </ul>
+      <p style="max-width: 46rem;">
+        The core library is compatible with any platform that supports C++ and the STL.
+        On Windows a recent version of Visual Studio (MSVC) is recommended. Optional
+        libraries add their own dependencies — see
+        <a href="containers.html">containers and optional libraries</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Build -->
+  <section class="section" id="build">
+    <div class="container">
+      <div class="section-head">
+        <h2>Build and install</h2>
+        <p>
+          Configure and build from the root of the source tree. With the default
+          options this builds the <code>litehtml</code> library together with the
+          bundled gumbo parser, without any optional libraries.
+        </p>
+      </div>
+      <div class="code-block">
+        <div class="code-head">Shell</div>
+        <pre><code>git clone https://github.com/litehtml/litehtml.git
+cd litehtml
+cmake -S . -B build
+cmake --build build
+cmake --install build   <span class="c"># library, headers and the CMake package</span></code></pre>
+      </div>
+      <p>
+        The install rules include the bundled gumbo when it is used, but do not install
+        or export the optional library targets — integrate those from the source tree
+        as described in their guides.
+      </p>
+    </div>
+  </section>
+
+  <!-- CMake options -->
+  <section class="section" id="options">
+    <div class="container">
+      <div class="section-head">
+        <h2>CMake options</h2>
+        <p>Core build options. Optional library switches are listed on the <a href="containers.html">containers page</a>.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Option</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>LITEHTML_BUILD_TESTING</code></td>
+              <td><code>OFF</code></td>
+              <td>Download and build the separate litehtml test project.</td>
+            </tr>
+            <tr>
+              <td><code>LITEHTML_BUILD_UNIT_TESTS</code></td>
+              <td><code>OFF</code></td>
+              <td>Build the local unit tests; enables the Pango container and webpage support (requires Cairo, Pango, PangoCairo and libcurl).</td>
+            </tr>
+            <tr>
+              <td><code>LITEHTML_BUILD_RENDER_BENCHMARK</code></td>
+              <td><code>OFF</code></td>
+              <td>Build the <code>document::render()</code> benchmark; enables the Pango container and <code>LITEHTML_ENABLE_PERF</code>.</td>
+            </tr>
+            <tr>
+              <td><code>LITEHTML_ENABLE_PERF</code></td>
+              <td><code>OFF</code></td>
+              <td>Instrument the render path with the <code>litehtml::perf</code> phase counters.</td>
+            </tr>
+            <tr>
+              <td><code>LITEHTML_ENABLE_LINT</code></td>
+              <td><code>ON</code></td>
+              <td>Run clang-tidy for litehtml and local tests when it is available.</td>
+            </tr>
+            <tr>
+              <td><code>EXTERNAL_GUMBO</code></td>
+              <td><code>OFF</code></td>
+              <td>Link against a system-installed gumbo instead of the bundled copy.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="max-width: 52rem;">
+        <code>LITEHTML_BUILD_TESTING=ON</code> configures the separate
+        <a href="https://github.com/litehtml/litehtml-tests">litehtml-tests</a> project
+        rather than the regular targets — use a separate build tree for it.
+      </p>
+    </div>
+  </section>
+
+  <!-- Integration -->
+  <section class="section" id="integrate">
+    <div class="container">
+      <div class="section-head">
+        <h2>Integrate in five steps</h2>
+        <p>
+          Integrating litehtml means implementing one interface and calling a handful
+          of document functions.
+        </p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Implement <code>litehtml::document_container</code></h3>
+          <p>
+            The single integration point. It draws text and images, loads resources,
+            reports font metrics, media features and the language, and receives
+            callbacks for anchor clicks, form submission, tooltips and cursor changes.
+            The interface is deliberately small — see the
+            <a href="https://github.com/litehtml/litehtml/blob/master/doc/document_container.md">document_container reference</a>
+            and the
+            <a href="containers.html#reference">reference containers</a>
+            for complete implementations.
+          </p>
+        </li>
+        <li>
+          <h3>Create a document</h3>
+          <p>
+            Call <code>litehtml::document::createFromString()</code> with the HTML text
+            and your container. Two overloads accept master and user stylesheets, either
+            as strings or as pre-parsed <code>litehtml::css</code> objects. See the
+            <a href="https://github.com/litehtml/litehtml/blob/master/doc/document_createFromString.md">createFromString reference</a>.
+          </p>
+        </li>
+        <li>
+          <h3>Render</h3>
+          <p>
+            Call <code>document::render(max_width)</code>. It lays out the page and
+            returns the <em>best</em> (optimal) width — perfect for tooltips: render at
+            the maximum width, then render again at the returned best width and use
+            <code>document::width()</code> and <code>document::height()</code> to size
+            the window.
+          </p>
+        </li>
+        <li>
+          <h3>Draw</h3>
+          <p>
+            Call <code>document::draw(hdc, x, y, clip)</code>. The <code>hdc</code>
+            parameter is passed to every drawing callback of your container — a device
+            context, a Cairo surface, whatever you use. Scroll by shifting <code>x</code>
+            and <code>y</code>.
+          </p>
+        </li>
+        <li>
+          <h3>Handle input and changes</h3>
+          <p>
+            Feed the document with <code>on_mouse_over()</code>,
+            <code>on_lbutton_down()</code>, <code>on_lbutton_up()</code>, move the focus
+            with <code>focus_next()</code>/<code>focus_prev()</code>, and call
+            <code>media_changed()</code> when the window size or other media features
+            change. In a resize handler, <code>render_if_needed()</code> skips the
+            re-layout when the render width did not change.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Going deeper -->
+  <section class="section" id="deeper">
+    <div class="container">
+      <div class="section-head">
+        <h2>Going deeper</h2>
+        <p>Built-in behavior you get without writing extra code — each one is detailed in <a href="https://github.com/litehtml/litehtml/blob/master/doc/using.md">How to use litehtml</a>.</p>
+      </div>
+      <details>
+        <summary>Scrolling and nested scrollable elements</summary>
+        <div class="details-body">
+          <p>
+            Scroll the whole document by shifting the <code>x</code>/<code>y</code>
+            arguments of <code>draw()</code>. Elements with <code>overflow: auto</code>
+            or <code>scroll</code> get overlay scrollbars automatically; wheel and
+            keyboard scrolling of the innermost scrollable element is handled by
+            <code>document::on_scroll()</code> and <code>document::scroll()</code>,
+            and <code>element::ensure_visible()</code> reveals an element in nested
+            scroll containers.
+          </p>
+        </div>
+      </details>
+      <details>
+        <summary>Text selection</summary>
+        <div class="details-body">
+          <p>
+            Word-level selection works out of the box: clicks, drags, double-clicks and
+            <code>select_all_text()</code>. Read the plain text with
+            <code>document::get_selection()</code>, disable it per document with
+            <code>allow_selection()</code>, and style the highlight with the
+            <code>::selection</code> pseudo-element.
+          </p>
+        </div>
+      </details>
+      <details>
+        <summary>Keyboard navigation and focus</summary>
+        <div class="details-body">
+          <p>
+            The document keeps its own focus state: Tab and Shift+Tab walk the
+            sequential focus order (<code>tabindex</code> rules included, wrapping
+            around), and the <code>:focus</code>, <code>:focus-visible</code> and
+            <code>:focus-within</code> pseudo-classes match like in a browser. Focused
+            elements are revealed by scrolling their scrollable ancestors.
+          </p>
+        </div>
+      </details>
+      <details>
+        <summary>Tooltips</summary>
+        <div class="details-body">
+          <p>
+            The global <code>title</code> attribute is implemented: your container
+            receives <code>show_tooltip()</code> / <code>close_tooltip()</code> with the
+            element position and text, and decides how to present it — for example the
+            GTK4 widget hands it straight to GTK's tooltip mechanism.
+          </p>
+        </div>
+      </details>
+      <details>
+        <summary>Forms and controls</summary>
+        <div class="details-body">
+          <p>
+            <code>&lt;form&gt;</code>, <code>&lt;input&gt;</code> (text-like types,
+            checkbox, radio, and more), <code>&lt;textarea&gt;</code>,
+            <code>&lt;select&gt;</code>, <code>&lt;button&gt;</code>,
+            <code>&lt;fieldset&gt;</code> and <code>&lt;details&gt;</code>/
+            <code>&lt;summary&gt;</code> disclosure are supported, with default styling
+            from the built-in master stylesheet. Checkbox, radio and dropdown markers
+            are drawn through container callbacks, so they do not depend on the font.
+            Submitting a form calls <code>document_container::on_submit</code>.
+          </p>
+        </div>
+      </details>
+      <details>
+        <summary>Media queries and language</summary>
+        <div class="details-body">
+          <p>
+            Implement <code>get_media_features()</code> (viewport size, resolution,
+            hover/pointer capabilities, media type) and call <code>media_changed()</code>
+            when something changes; call <code>lang_changed()</code> when the user
+            language changes. <code>@media</code> rules and the <code>media</code>
+            attribute of <code>&lt;link&gt;</code>/<code>&lt;style&gt;</code> then work
+            as expected.
+          </p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Testing -->
+  <section class="section" id="testing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Testing and benchmarking</h2>
+        <p>
+          The golden-image rendering suite lives in the separate
+          <a href="https://github.com/litehtml/litehtml-tests">litehtml-tests</a>
+          repository. The local unit tests cover CSS Grid, CSS math, stacking and
+          hit-testing, incremental re-layout, focus and keyboard navigation, form
+          controls, inline SVG, table and inline layout, style matching, tooltips, the
+          render cache, text selection and webpage keyboard handling.
+        </p>
+      </div>
+      <div class="code-block">
+        <div class="code-head">Shell</div>
+        <pre><code>cmake -S . -B build-tests -DLITEHTML_BUILD_UNIT_TESTS=ON
+cmake --build build-tests
+ctest --test-dir build-tests --output-on-failure</code></pre>
+      </div>
+      <p>
+        Each test is a separate target and CTest entry, so you can run one directly:
+        <code>ctest --test-dir build-tests -R litehtml-grid-tests</code>.
+        To measure layout performance, build the render benchmark with
+        <code>LITEHTML_BUILD_RENDER_BENCHMARK=ON</code> and run
+        <code>litehtml-render-benchmark</code> on an HTML file.
+      </p>
+    </div>
+  </section>
+
+  <!-- Docs callout -->
+  <section class="section" id="docs">
+    <div class="container">
+      <div class="callout callout-info">
+        <span class="callout-title">All documentation lives in the repository</span>
+        <p>
+          <a href="https://github.com/litehtml/litehtml/blob/master/doc/using.md">How to use litehtml</a> ·
+          <a href="https://github.com/litehtml/litehtml/blob/master/doc/document_container.md">document_container interface</a> ·
+          <a href="https://github.com/litehtml/litehtml/blob/master/doc/document_createFromString.md">document::createFromString</a> ·
+          <a href="https://github.com/litehtml/litehtml/blob/master/doc/css_support.md">Supported CSS properties and selectors</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="" width="28" height="28">
+        <span>lite<strong>html</strong></span>
+      </a>
+      <p>Fast and lightweight HTML/CSS rendering engine. Parse, style, lay out — then draw with the libraries you already use.</p>
+    </div>
+    <nav class="foot-col" aria-label="Project">
+      <h3>Project</h3>
+      <ul>
+        <li><a href="https://github.com/litehtml/litehtml">Source code</a></li>
+        <li><a href="https://github.com/litehtml/litehtml/issues">Issues</a></li>
+        <li><a href="https://github.com/litehtml/litehtml/discussions">Discussions</a></li>
+        <li><a href="https://github.com/sponsors/litehtml">Sponsor on GitHub</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Documentation">
+      <h3>Documentation</h3>
+      <ul>
+        <li><a href="getting-started.html">Get started</a></li>
+        <li><a href="css-support.html">CSS support</a></li>
+        <li><a href="containers.html">Containers</a></li>
+        <li><a href="https://github.com/litehtml/litehtml/tree/master/doc">Docs in the repo</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Related projects">
+      <h3>Related</h3>
+      <ul>
+        <li><a href="https://github.com/litehtml/litebrowser">litebrowser (Windows)</a></li>
+        <li><a href="https://github.com/litehtml/litebrowser-linux">litebrowser (Linux)</a></li>
+        <li><a href="https://github.com/adamfowleruk/litebrowser-haiku">litebrowser (Haiku)</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>litehtml is distributed under the New BSD License. The bundled gumbo parser is distributed under the Apache License 2.0.</p>
+    <p>This website is hand-written HTML and CSS — no JavaScript.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>litehtml — fast and lightweight HTML/CSS rendering engine</title>
+  <meta name="description" content="litehtml is a lightweight HTML rendering engine with CSS2/CSS3 support. It parses HTML and CSS, computes the layout of every element, and lets you draw the result with any library you like.">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="litehtml home">
+      <img src="images/logo.png" alt="" width="32" height="32">
+      <span>lite<strong>html</strong></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="getting-started.html">Get started</a>
+      <a href="css-support.html">CSS support</a>
+      <a href="containers.html">Containers</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://github.com/litehtml/litehtml">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Open source · C++17 · BSD-3-Clause</span>
+      <h1>Fast and lightweight HTML/CSS rendering engine</h1>
+      <p class="lead">
+        litehtml parses HTML, applies CSS and computes the exact position of every
+        element — then hands the drawing over to <em>you</em>. Implement one small
+        callback interface and show HTML pages, tooltips and formatted text in your
+        application, on Windows, Linux or any platform with a C++17 compiler.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/litehtml/litehtml">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.66.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Get the source
+        </a>
+        <a class="btn btn-ghost" href="getting-started.html">
+          Get started
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="fact-strip" aria-label="Key facts">
+        <span class="fact">C++17</span>
+        <span class="fact">CMake 3.20+</span>
+        <span class="fact">no external dependencies</span>
+        <span class="fact">UTF-8</span>
+        <span class="fact">cross-platform</span>
+        <span class="fact">BSD-3-Clause</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- What it does / doesn't -->
+  <section class="section" id="idea">
+    <div class="container">
+      <div class="section-head">
+        <h2>What litehtml does — and what it leaves to you</h2>
+        <p>
+          The engine never touches a pixel, a font file or an image codec. It parses,
+          styles and lays out; you draw the result with your favorite library through
+          one small callback interface.
+        </p>
+      </div>
+      <div class="split">
+        <div class="panel panel-ok">
+          <h3>litehtml takes care of</h3>
+          <ul class="tick-list">
+            <li>HTML5 parsing — the gumbo parser is bundled, pure C99</li>
+            <li>CSS parsing, the cascade, specificity and inheritance</li>
+            <li>Box model, floats, tables, flexbox, absolute and fixed positioning</li>
+            <li>Selectors, media queries, cascade layers, CSS nesting</li>
+            <li>The exact position of every element on the page</li>
+            <li>Hover, focus, text selection, tooltips and form controls</li>
+          </ul>
+        </div>
+        <div class="panel panel-no">
+          <h3>litehtml leaves to you</h3>
+          <ul class="cross-list">
+            <li>Drawing text, images and other graphics</li>
+            <li>Fonts and text shaping — use Pango, GDI, FreeType, anything</li>
+            <li>Loading and decoding images</li>
+            <li>Networking — you feed the HTML in, you load the resources</li>
+            <li>Any dependency on a drawing, font or image library</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why litehtml</h2>
+        <p>
+          WebKit-class engines are overkill when you only need to show a tooltip, an
+          email or a help page. litehtml is built for exactly the other end of that scale.
+        </p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Featherweight core
+          </h3>
+          <p>
+            The default build has no external dependencies — the HTML parser is bundled
+            with the source. Written in modern C++17, using the STL only.
+          </p>
+        </div>
+        <div class="card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            Bring your own renderer
+          </h3>
+          <p>
+            Implement the small
+            <a href="https://github.com/litehtml/litehtml/blob/master/doc/document_container.md">document_container</a>
+            interface and draw with whatever you already use: Cairo, GDI, Skia or your
+            own code. Reference containers are included.
+          </p>
+        </div>
+        <div class="card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/></svg>
+            Modern CSS
+          </h3>
+          <p>
+            Full selector support, flexbox, tables, backgrounds with gradients, 2D
+            transforms, <code>calc()</code>/<code>min()</code>/<code>max()</code>/<code>clamp()</code>,
+            cascade layers and CSS nesting.
+          </p>
+        </div>
+        <div class="card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+            Interaction built in
+          </h3>
+          <p>
+            Hover, active and focus states, keyboard navigation, word-level text
+            selection, <code>title</code> tooltips, and forms with checkboxes, radios
+            and selects.
+          </p>
+        </div>
+        <div class="card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            Any platform
+          </h3>
+          <p>
+            Runs anywhere C++ and the STL run. Tested hard on Windows, built on Linux
+            — with a ready-made GTK4 widget for desktop applications.
+          </p>
+        </div>
+        <div class="card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            From tooltips to mini-browsers
+          </h3>
+          <p>
+            Right-sized for HTML tooltips and formatted text — and the
+            <a href="https://github.com/litehtml/litebrowser">litebrowser</a>
+            project uses it to browse real pages on the web.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick example -->
+  <section class="section" id="example">
+    <div class="container">
+      <div class="section-head">
+        <h2>Render a page in a dozen lines</h2>
+        <p>
+          Create a document from a string, render it at a width, and draw it wherever
+          you want. That is the whole API for getting pixels on the screen.
+        </p>
+      </div>
+      <div class="code-block">
+        <div class="code-head">C++ — quick example from the README</div>
+        <pre><code><span class="k">#include</span> <span class="s">"litehtml.h"</span>
+
+<span class="c">// Implement litehtml::document_container to draw text and images</span>
+<span class="c">// and to load resources.</span>
+<span class="k">class</span> <span class="t">my_container</span> : <span class="k">public</span> <span class="t">litehtml::document_container</span>
+{
+    <span class="c">// ...</span>
+};
+
+<span class="t">int</span> <span class="f">main</span>()
+{
+    <span class="t">my_container</span> container;
+
+    <span class="k">auto</span> doc = <span class="t">litehtml::document</span>::<span class="f">createFromString</span>(
+        <span class="s">"&lt;html&gt;&lt;body&gt;Hello, &lt;b&gt;world&lt;/b&gt;!&lt;/body&gt;&lt;/html&gt;"</span>, &amp;container);
+
+    doc-&gt;<span class="f">render</span>(<span class="n">800</span>); <span class="c">// returns the optimal document width</span>
+    doc-&gt;<span class="f">draw</span>(<span class="k">nullptr</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="k">nullptr</span>);
+
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre>
+      </div>
+      <div class="callout callout-info">
+        <p>
+          For a complete walkthrough of the document lifecycle — render, measure,
+          draw, mouse and keyboard events, anchors — see
+          <a href="https://github.com/litehtml/litehtml/blob/master/doc/using.md">How to use litehtml</a>
+          in the repository, or start with the
+          <a href="getting-started.html">getting started guide</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where it fits -->
+  <section class="section" id="use-cases">
+    <div class="container">
+      <div class="section-head">
+        <h2>Where litehtml fits</h2>
+        <p>
+          Anywhere an application needs to display HTML-formatted content without
+          dragging in a full browser stack.
+        </p>
+      </div>
+      <ul class="chips" aria-label="Typical uses">
+        <li>HTML tooltips</li>
+        <li>HTML-formatted text</li>
+        <li>email viewers</li>
+        <li>help and documentation pages</li>
+        <li>HTML widgets and panels</li>
+        <li>mini-browsers</li>
+      </ul>
+      <p style="max-width: 46rem;">
+        Using litehtml as a full-featured browser engine is not recommended — modern
+        web pages expect JavaScript and a level of standards compliance that litehtml
+        does not aim for.
+      </p>
+    </div>
+  </section>
+
+  <!-- Related projects -->
+  <section class="section" id="related">
+    <div class="container">
+      <div class="section-head">
+        <h2>Related projects</h2>
+        <p>Real applications built on top of the engine.</p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+            litebrowser for Windows
+          </h3>
+          <p>A simple web browser for Windows built with litehtml.</p>
+          <a class="card-link" href="https://github.com/litehtml/litebrowser">
+            View on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-6"/><path d="M4 10V4"/><path d="m2 7 2-2 2 2"/><path d="M20 20v-6"/><path d="M20 10V4"/><path d="m22 7-2-2-2 2"/><path d="M2 14h20"/></svg>
+            litebrowser for Linux
+          </h3>
+          <p>The same small browser, ported to Linux with the Cairo/Pango containers.</p>
+          <a class="card-link" href="https://github.com/litehtml/litebrowser-linux">
+            View on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="card">
+          <h3>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+            litebrowser for Haiku
+          </h3>
+          <p>A community port of the litebrowser demo to the Haiku operating system.</p>
+          <a class="card-link" href="https://github.com/adamfowleruk/litebrowser-haiku">
+            View on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="" width="28" height="28">
+        <span>lite<strong>html</strong></span>
+      </a>
+      <p>Fast and lightweight HTML/CSS rendering engine. Parse, style, lay out — then draw with the libraries you already use.</p>
+    </div>
+    <nav class="foot-col" aria-label="Project">
+      <h3>Project</h3>
+      <ul>
+        <li><a href="https://github.com/litehtml/litehtml">Source code</a></li>
+        <li><a href="https://github.com/litehtml/litehtml/issues">Issues</a></li>
+        <li><a href="https://github.com/litehtml/litehtml/discussions">Discussions</a></li>
+        <li><a href="https://github.com/sponsors/litehtml">Sponsor on GitHub</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Documentation">
+      <h3>Documentation</h3>
+      <ul>
+        <li><a href="getting-started.html">Get started</a></li>
+        <li><a href="css-support.html">CSS support</a></li>
+        <li><a href="containers.html">Containers</a></li>
+        <li><a href="https://github.com/litehtml/litehtml/tree/master/doc">Docs in the repo</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Related projects">
+      <h3>Related</h3>
+      <ul>
+        <li><a href="https://github.com/litehtml/litebrowser">litebrowser (Windows)</a></li>
+        <li><a href="https://github.com/litehtml/litebrowser-linux">litebrowser (Linux)</a></li>
+        <li><a href="https://github.com/adamfowleruk/litebrowser-haiku">litebrowser (Haiku)</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>litehtml is distributed under the New BSD License. The bundled gumbo parser is distributed under the Apache License 2.0.</p>
+    <p>This website is hand-written HTML and CSS — no JavaScript.</p>
+  </div>
+</footer>
+
+</body>
+</html>
