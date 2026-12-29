@@ -200,9 +200,13 @@ code {
 }
 
 .brand img {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 44px;
+  height: 44px;
+}
+
+.footer-brand .brand img {
+  width: 36px;
+  height: 36px;
 }
 
 .brand strong {

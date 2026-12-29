@@ -16,7 +16,7 @@ Fitting, for a rendering engine that asks for nothing else either.
 | `containers.html` | Containers & optional libraries |
 | `donate.html` | Donate — crypto addresses and QR code |
 | `styles.css` | Shared stylesheet |
-| `images/logo.png` | Project logo / favicon (the GitHub org avatar) |
+| `images/litehtml-logo.svg` | Project logo / favicon |
 | `images/qr_btc_litehtml.png` | Bitcoin donation QR code |
 | `images/qr_usdt_erc20.png` | USDT (ERC20) donation QR code |
 | `images/qr_usdt_trc20.png` | USDT (TRC20) donation QR code |
