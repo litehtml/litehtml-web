@@ -14,9 +14,11 @@ Fitting, for a rendering engine that asks for nothing else either.
 | `getting-started.html` | Get started — requirements, build, integration guide |
 | `css-support.html` | CSS support — what is supported, partial, or missing |
 | `containers.html` | Containers & optional libraries |
+| `projects.html` | Projects using litehtml, with project cards |
 | `donate.html` | Donate — crypto addresses and QR code |
 | `styles.css` | Shared stylesheet |
 | `images/litehtml-logo.svg` | Project logo / favicon |
+| `projects/truelaunchbar-logo.png` | True Launch Bar project logo |
 | `images/qr_btc_litehtml.png` | Bitcoin donation QR code |
 | `images/qr_usdt_erc20.png` | USDT (ERC20) donation QR code |
 | `images/qr_usdt_trc20.png` | USDT (TRC20) donation QR code |
